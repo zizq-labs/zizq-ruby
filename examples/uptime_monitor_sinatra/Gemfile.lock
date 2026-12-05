@@ -98,7 +98,7 @@ GEM
       protocol-http (~> 0.62)
     protocol-url (0.4.0)
     public_suffix (7.1.0)
-    puma (7.2.3)
+    puma (7.2.4)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
