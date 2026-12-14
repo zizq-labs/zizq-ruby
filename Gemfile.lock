@@ -169,7 +169,7 @@ GEM
       prettier_print (>= 1.2.0)
     terminal-table (4.0.0)
       unicode-display_width (>= 1.1.1, < 4)
-    timecop (0.9.11)
+    timecop (0.9.12)
     traces (0.18.2)
     tsort (0.2.0)
     tzinfo (2.0.6)
@@ -184,7 +184,7 @@ GEM
       crack (>= 0.3.2)
       hashdiff (>= 0.4.0, < 2.0.0)
     webrick (1.9.2)
-    yard (0.9.46)
+    yard (0.9.47)
 
 PLATFORMS
   aarch64-linux-gnu
