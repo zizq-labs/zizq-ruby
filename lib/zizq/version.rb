@@ -5,5 +5,5 @@
 # frozen_string_literal: true
 
 module Zizq
-  VERSION = "0.8.0" #: String
+  VERSION = "0.9.0" #: String
 end

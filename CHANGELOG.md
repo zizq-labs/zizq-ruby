@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- No functional changes. Version bumped to align with Zizq server 0.9.x.
+
 ## 0.8.0
 
 - No functional changes. Version bumped to align with Zizq server 0.8.0.
