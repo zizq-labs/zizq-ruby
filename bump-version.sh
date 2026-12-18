@@ -10,6 +10,8 @@ set -euo pipefail
 # Updates:
 #   - lib/zizq/version.rb (VERSION constant)
 #   - Gemfile.lock (via bundle install)
+#   - examples/*/Gemfile.lock (via bundle lock), since each example
+#     depends on this gem by path and CI installs them frozen
 #   - CHANGELOG.md (adds a new section header)
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -52,6 +54,14 @@ sed -i "s/-v ${CURRENT}/-v ${NEW}/" README.md
 # Update Gemfile.lock.
 bundle install --quiet
 echo "  Updated Gemfile.lock"
+
+# Update each example app's Gemfile.lock. `bundle lock` resolves without
+# installing, so this doesn't pull every example's dependencies locally.
+for gemfile in examples/*/Gemfile; do
+    dir="$(dirname "$gemfile")"
+    (cd "$dir" && BUNDLE_GEMFILE="$PWD/Gemfile" bundle lock > /dev/null)
+    echo "  Updated ${dir}/Gemfile.lock"
+done
 
 # Add new CHANGELOG section if it doesn't already exist.
 if ! grep -q "^## ${NEW}" CHANGELOG.md 2>/dev/null; then

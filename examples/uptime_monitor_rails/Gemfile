@@ -10,7 +10,7 @@ gem "sqlite3", ">= 2.1"
 # Faclon for multi fiber web request handling
 gem "falcon"
 # Use async-http to make web requests.
-gem "async-http", "~> 0.95.1"
+gem "async-http"
 # Payload generation and parsing.
 gem "json", "~> 2.19.9"
 
