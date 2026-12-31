@@ -21,6 +21,10 @@ Or install it manually:
 > $ gem install zizq -v 0.9.0
 > ```
 
+## Requirements
+
+The client requires Ruby 3.3 or newer.
+
 ## Versioning
 
 Zizq client libraries are versioned with the same version numbers as the Zizq

@@ -30,10 +30,18 @@ jobs:
     name: Test (Ruby ${{ matrix.ruby-version }})
     needs: typecheck
     runs-on: ubuntu-latest
+    # "4" floats to the newest Ruby 4 release, so it's the row that meets a
+    # new Ruby first, often before dependencies ship builds for it. It's
+    # advisory: a failure shows on the run without failing the Gate.
+    continue-on-error: ${{ matrix.ruby-version == '4' }}
+    # Tests don't need steep, and skipping it keeps its native dependencies
+    # (ffi, via listen) from blocking installs on a new Ruby.
+    env:
+      BUNDLE_WITHOUT: typecheck
     strategy:
       fail-fast: false
       matrix:
-        ruby-version: ["3.2", "3.3", "3.4", "4.0", "4"]
+        ruby-version: ["3.3", "3.4", "4.0", "4"]
     steps:
       - uses: actions/checkout@v7
 

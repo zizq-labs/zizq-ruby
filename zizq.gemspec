@@ -35,7 +35,7 @@ Gem::Specification.new do |spec|
                      "See https://zizq.io for full details and documentation."
 
   spec.homepage = "https://zizq.io"
-  spec.required_ruby_version = ">= 3.2.8"
+  spec.required_ruby_version = ">= 3.3"
   spec.metadata = {
     "source_code_uri" => "https://github.com/zizq-labs/zizq-ruby",
     "documentation_uri" => "https://zizq.io/docs/clients/ruby/",
