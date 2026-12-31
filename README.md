@@ -45,7 +45,7 @@ Or install it manually:
 $ gem install zizq -v 0.9.0
 ```
 
-Ruby **3.2.8 or newer** is required. Client and server share version
+Ruby **3.3 or newer** is required. Client and server share version
 numbers — keep the client's major/minor at or below the server's.
 
 ## Configuration
