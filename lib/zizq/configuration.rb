@@ -210,12 +210,13 @@ module Zizq
         ctx.verify_mode = OpenSSL::SSL::VERIFY_PEER
       end
 
-      if (client_cert = tls.client_cert)
-        ctx.cert = load_cert(client_cert)
-      end
-
-      if (client_key = tls.client_key)
-        ctx.key = load_key(client_key)
+      # `validate!` requires these as a pair. `add_certificate` also checks
+      # the key belongs to the certificate, so a mismatch fails here rather
+      # than during the handshake.
+      client_cert = tls.client_cert
+      client_key = tls.client_key
+      if client_cert && client_key
+        ctx.add_certificate(load_cert(client_cert), load_key(client_key))
       end
 
       ctx
